@@ -1434,4 +1434,31 @@
     }
   }
 
+
+/* =========================================================
+   DESKTOP HERO: COMPACT LAYOUT
+   ========================================================= */
+
+@media (min-width: 760px) {
+  main > section:first-of-type {
+    min-height: 0;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 3rem 3.5rem;
+    border-radius: 1.25rem;
+  }
+
+  main > section:first-of-type h1 {
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 4vw, 3.8rem);
+    line-height: 1.05;
+  }
+
+  main > section:first-of-type p {
+    max-width: 550px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
 }
