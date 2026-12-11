@@ -1,0 +1,1437 @@
+
+/* =========================================================
+   FIXIT REPAIR CAFE
+   Visual direction: The Workshop
+   All custom site styling belongs in this file.
+   ========================================================= */
+
+@layer overrides {
+
+  /* ---------------------------------------------------------
+     1. BRAND COLORS AND DESIGN TOKENS
+     --------------------------------------------------------- */
+
+  :root {
+    color-scheme: light;
+
+    --accent-500: oklch(0.68 0.16 50);
+    --accent-600: oklch(0.48 0.12 50);
+
+    --workshop-green: #183d32;
+    --workshop-green-dark: #102c25;
+    --workshop-green-soft: #e5eee8;
+
+    --workshop-orange: oklch(0.68 0.16 50);
+
+    --workshop-cream: #faf7ef;
+    --workshop-paper: #fffdf8;
+
+    --workshop-ink: #202923;
+    --workshop-muted: #5d6962;
+    --workshop-line: #e5e0d5;
+
+    --color-bg: var(--workshop-cream);
+    --color-surface: var(--workshop-paper);
+    --color-fg: var(--workshop-ink);
+    --color-fg-muted: var(--workshop-muted);
+    --color-border: var(--workshop-line);
+
+    --color-accent: var(--accent-500);
+    --color-on-accent: #25170d;
+    --color-focus: #8a3d0b;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.9rem;
+    --radius-lg: 1.35rem;
+
+    --shadow-card:
+      0 10px 30px rgb(32 41 35 / 8%);
+
+    --shadow-hover:
+      0 18px 42px rgb(32 41 35 / 14%);
+  }
+
+
+  /* ---------------------------------------------------------
+     2. GLOBAL FOUNDATION
+     --------------------------------------------------------- */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+
+    color: var(--workshop-ink);
+
+    background:
+      radial-gradient(
+        circle at 12% 8%,
+        rgb(232 180 119 / 10%),
+        transparent 24rem
+      ),
+      var(--workshop-cream);
+
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  main {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+
+  main > section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  main > section > h2 {
+    max-width: 42rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+
+    color: var(--workshop-green);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+
+  /* ---------------------------------------------------------
+     3. HEADER AND NAVIGATION
+     --------------------------------------------------------- */
+
+  .site-header {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+
+    min-height: 5.5rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+
+    background: var(--workshop-paper);
+    border-bottom: 1px solid var(--workshop-line);
+  }
+
+  .site-brand {
+    margin: 0;
+  }
+
+  .site-brand a {
+    color: var(--workshop-green);
+
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+
+    text-decoration: none;
+  }
+
+  .site-header nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .site-header nav a {
+    color: var(--workshop-green);
+
+    font-size: 0.92rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: color 160ms ease;
+  }
+
+  .site-header nav a:hover {
+    color: #a74713;
+  }
+
+
+  /* ---------------------------------------------------------
+     4. HERO SECTION
+     --------------------------------------------------------- */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    align-content: center;
+
+    min-height: min(43rem, 78vh);
+    margin-top: 1.5rem;
+    padding: clamp(3rem, 8vw, 7rem);
+
+    overflow: hidden;
+
+    color: #fffdf8;
+
+    background:
+      radial-gradient(
+        circle at 82% 22%,
+        rgb(226 144 72 / 28%),
+        transparent 18rem
+      ),
+      linear-gradient(
+        125deg,
+        var(--workshop-green-dark),
+        var(--workshop-green) 68%,
+        #285443
+      );
+
+    border-radius: 1.8rem;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+
+    top: -7rem;
+    right: -5rem;
+
+    width: 28rem;
+    aspect-ratio: 1;
+
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 0 2rem rgb(255 255 255 / 3%),
+      0 0 0 5rem rgb(255 255 255 / 2%);
+
+    content: "";
+  }
+
+  .hero::after {
+    position: absolute;
+    z-index: -1;
+
+    right: 8%;
+    bottom: 10%;
+
+    width: 9rem;
+    height: 9rem;
+
+    background: var(--workshop-orange);
+    border: 1.25rem solid rgb(255 255 255 / 12%);
+    border-radius: 2rem;
+
+    transform: rotate(18deg);
+    opacity: 0.9;
+
+    content: "";
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+    margin: 0;
+
+    color: #fffdf8;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(3.3rem, 8vw, 6.7rem);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+  }
+
+  .hero > p {
+    max-width: 38rem;
+    margin-block: 1.5rem 2rem;
+
+    color: #e8eee9;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+  }
+
+  .hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 3.2rem;
+    padding: 0.8rem 1.35rem;
+
+    color: #25170d;
+    background: var(--workshop-orange);
+
+    border: 2px solid var(--workshop-orange);
+    border-radius: 999px;
+
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .hero .hero-actions a:hover {
+    background: #f3a45f;
+    box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+    transform: translateY(-3px);
+  }
+
+  .hero .hero-actions a + a {
+    color: #fffdf8;
+    background: transparent;
+    border-color: rgb(255 255 255 / 55%);
+  }
+
+  .hero .hero-actions a + a:hover {
+    color: var(--workshop-green-dark);
+    background: #fffdf8;
+  }
+
+
+  /* ---------------------------------------------------------
+     5. LOCATION ALERT
+     --------------------------------------------------------- */
+
+  .location-alert {
+    margin-block: 1.5rem;
+    padding: 1rem 1.25rem;
+
+    color: #294b3d;
+    background: var(--workshop-green-soft);
+
+    border: 1px solid #c9dbcf;
+    border-left: 5px solid var(--workshop-green);
+    border-radius: var(--radius-md);
+  }
+
+
+  /* ---------------------------------------------------------
+     6. SECTION INTRODUCTIONS
+     --------------------------------------------------------- */
+
+  #events > h2::before,
+  #volunteer > h2::before,
+  #faq > h2::before {
+    display: block;
+
+    margin-bottom: 0.75rem;
+
+    color: #a74713;
+
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  #events > h2::before {
+    content: "THE COMMUNITY WORKSHOP";
+  }
+
+  #volunteer > h2::before {
+    content: "LEND A HAND";
+  }
+
+  #faq > h2::before {
+    content: "GOOD TO KNOW";
+  }
+
+
+  /* ---------------------------------------------------------
+     7. EVENT GRID AND EVENT CARDS
+     --------------------------------------------------------- */
+
+  #events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+
+    padding-top: 5rem;
+  }
+
+  #events > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  #events > article {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 100%;
+    overflow: hidden;
+
+    background: var(--workshop-paper);
+    border: 1px solid var(--workshop-line);
+    border-radius: 1.35rem;
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  #events > article:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-6px);
+  }
+
+  #events > article > img {
+    flex-shrink: 0;
+
+    width: 100%;
+    height: 13rem;
+
+    object-fit: cover;
+
+    background: var(--workshop-green-soft);
+  }
+
+  #events .ember-card__header {
+    padding: 1.4rem 1.4rem 0.5rem;
+
+    border-bottom: 0;
+  }
+
+  #events .ember-card__header h3 {
+    margin: 0;
+
+    color: var(--workshop-green);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  #events .ember-card__body {
+    flex: 1;
+
+    padding: 0.5rem 1.4rem 1.25rem;
+  }
+
+  #events .ember-card__body p {
+    margin: 0.5rem 0;
+
+    color: var(--workshop-muted);
+  }
+
+  #events .ember-card__body p:first-child {
+    color: #984313;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  #events .ember-card__footer {
+    display: flex;
+    align-items: center;
+
+    margin-top: auto;
+    padding: 0 1.4rem 1.4rem;
+
+    background: transparent;
+    border: 0;
+  }
+
+  #events .ember-card__footer .ember-btn,
+  #events .ember-card__footer button {
+    margin: 0;
+    padding: 0.7rem 1.15rem;
+
+    color: #25170d;
+    background: var(--workshop-orange);
+
+    border: 0;
+    border-radius: 999px;
+
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+      transform 180ms ease,
+      filter 180ms ease;
+  }
+
+  #events .ember-card__footer .ember-btn:hover,
+  #events .ember-card__footer button:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+  }
+
+  /* Sold-out card */
+
+  #events > article:has(button:disabled) {
+    position: relative;
+
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        #fffdf8,
+        #fffdf8 12px,
+        #f5f0e6 12px,
+        #f5f0e6 24px
+      );
+
+    border: 2px dashed #9b8872;
+  }
+
+  #events .ember-card__footer button:disabled {
+    color: #fff;
+    background: #515b55;
+
+    opacity: 1;
+    cursor: not-allowed;
+  }
+
+
+  /* ---------------------------------------------------------
+     8. HOW IT WORKS
+     --------------------------------------------------------- */
+
+  #how-it-works {
+    position: relative;
+
+    padding: clamp(2rem, 5vw, 4rem);
+
+    background: #f0eadc;
+
+    border: 1px solid #e5dccb;
+    border-radius: 1.5rem;
+  }
+
+  #how-it-works ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+
+    padding: 0;
+
+    list-style: none;
+    counter-reset: repair-step;
+  }
+
+  #how-it-works li {
+    position: relative;
+
+    min-width: 0;
+    margin: 0;
+    padding: 4.25rem 1.25rem 1.25rem;
+
+    background: var(--workshop-paper);
+
+    border: 1px solid #e3d9c7;
+    border-radius: 1rem;
+
+    counter-increment: repair-step;
+  }
+
+  #how-it-works li::before {
+    position: absolute;
+
+    top: 1rem;
+    left: 1.25rem;
+
+    display: grid;
+
+    width: 2.5rem;
+    aspect-ratio: 1;
+
+    place-items: center;
+
+    color: #25170d;
+    background: var(--workshop-orange);
+
+    border-radius: 50%;
+
+    font-weight: 900;
+
+    content: "0" counter(repair-step);
+  }
+
+  #how-it-works figure {
+    margin: 2rem 0 0;
+  }
+
+  #how-it-works figure img {
+    width: 100%;
+    max-height: 24rem;
+
+    object-fit: cover;
+
+    border-radius: 1rem;
+  }
+
+  #how-it-works figcaption {
+    margin-top: 0.75rem;
+
+    color: var(--workshop-muted);
+    font-size: 0.9rem;
+  }
+
+
+  /* ---------------------------------------------------------
+     9. WHAT WE FIX TABLE
+     --------------------------------------------------------- */
+
+  #what-we-fix table {
+    width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    overflow: hidden;
+
+    background: var(--workshop-paper);
+
+    border: 1px solid var(--workshop-line);
+    border-radius: 1rem;
+  }
+
+  #what-we-fix caption {
+    padding: 1rem;
+
+    color: var(--workshop-muted);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  #what-we-fix th {
+    color: #fffdf8;
+    background: var(--workshop-green);
+  }
+
+  #what-we-fix th,
+  #what-we-fix td {
+    padding: 1rem 1.2rem;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--workshop-line);
+  }
+
+  #what-we-fix tbody tr:nth-child(even) {
+    background: #f4f0e7;
+  }
+
+  #what-we-fix tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+
+  /* ---------------------------------------------------------
+     10. TESTIMONIAL
+     --------------------------------------------------------- */
+
+  blockquote {
+    margin: 2rem 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    color: #fffdf8;
+
+    background:
+      radial-gradient(
+        circle at 90% 10%,
+        rgb(226 144 72 / 22%),
+        transparent 16rem
+      ),
+      var(--workshop-green);
+
+    border: 0;
+    border-left: 7px solid var(--workshop-orange);
+    border-radius: 1rem;
+
+    box-shadow: var(--shadow-card);
+  }
+
+  blockquote p {
+    max-width: 48rem;
+    margin: 0;
+
+    color: #fffdf8;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.35;
+  }
+
+  blockquote footer {
+    margin-top: 1rem;
+
+    color: #dce8df;
+    font-size: 0.9rem;
+  }
+
+
+  /* ---------------------------------------------------------
+     11. FAQ
+     --------------------------------------------------------- */
+
+  #faq details {
+    margin-block: 0.85rem;
+    padding: 1.15rem 1.3rem;
+
+    background: var(--workshop-paper);
+
+    border: 1px solid var(--workshop-line);
+    border-radius: 0.9rem;
+
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  #faq details[open] {
+    border-color: #c47b43;
+    box-shadow: var(--shadow-card);
+  }
+
+  #faq summary {
+    color: var(--workshop-green);
+
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #faq details p {
+    color: var(--workshop-muted);
+  }
+
+
+  /* ---------------------------------------------------------
+     12. VOLUNTEER SECTION AND FORM
+     --------------------------------------------------------- */
+
+  #volunteer {
+    margin-block: 3rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+
+    color: #fffdf8;
+
+    background:
+      radial-gradient(
+        circle at 100% 0,
+        rgb(226 144 72 / 18%),
+        transparent 20rem
+      ),
+      var(--workshop-green-dark);
+
+    border-radius: 1.5rem;
+  }
+
+  #volunteer > h2 {
+    color: #fffdf8;
+  }
+
+  #volunteer > p {
+    color: #e1eae3;
+  }
+
+  #volunteer form {
+    max-width: 48rem;
+    margin-top: 2rem;
+  }
+
+  #volunteer fieldset {
+    margin-block: 1.5rem;
+    padding: 1.25rem;
+
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 1rem;
+  }
+
+  #volunteer legend {
+    padding-inline: 0.5rem;
+
+    color: #ffd2a6;
+    font-weight: 800;
+  }
+
+  #volunteer label {
+    color: #fffdf8;
+  }
+
+  #volunteer input:not([type="checkbox"]):not([type="radio"]),
+  #volunteer select,
+  #volunteer textarea {
+    display: block;
+
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.85rem 1rem;
+
+    color: var(--workshop-ink);
+    background: #fffdf8;
+
+    border: 2px solid transparent;
+    border-radius: 0.7rem;
+
+    font: inherit;
+  }
+
+  #volunteer input[type="checkbox"],
+  #volunteer input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+
+    margin-right: 0.5rem;
+
+    accent-color: var(--workshop-orange);
+  }
+
+  #volunteer form > button {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.5rem;
+
+    color: #25170d;
+    background: var(--workshop-orange);
+
+    border: 0;
+    border-radius: 999px;
+
+    font: inherit;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  #volunteer form > button:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+    transform: translateY(-3px);
+  }
+
+
+  /* ---------------------------------------------------------
+     13. MAILBLAST NEWSLETTER
+     --------------------------------------------------------- */
+
+  .mb-widget {
+    max-width: 48rem;
+    margin: 3rem auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    color: var(--workshop-ink);
+    background: var(--workshop-paper);
+
+    border: 1px solid var(--workshop-line);
+    border-top: 5px solid var(--workshop-orange);
+    border-radius: 1.2rem;
+
+    box-shadow: var(--shadow-card);
+
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  .mb-title {
+    color: var(--workshop-green);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+
+  .mb-text {
+    color: var(--workshop-muted);
+  }
+
+  .mb-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .mb-label {
+    flex-basis: 100%;
+
+    color: var(--workshop-green);
+    font-weight: 700;
+  }
+
+  .mb-input {
+    flex: 1 1 14rem;
+
+    min-width: 0;
+    min-height: 3rem;
+
+    padding: 0.75rem 1rem;
+
+    color: var(--workshop-ink);
+    background: #fff;
+
+    border: 1px solid var(--workshop-line);
+    border-radius: 0.7rem;
+
+    font: inherit;
+  }
+
+  .mb-button {
+    min-height: 3rem;
+    padding: 0.75rem 1.2rem;
+
+    color: #25170d;
+    background: var(--workshop-orange);
+
+    border: 0;
+    border-radius: 999px;
+
+    font: inherit;
+    font-weight: 800;
+
+    cursor: pointer;
+  }
+
+  .mb-input:focus-visible,
+  .mb-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+
+  /* ---------------------------------------------------------
+     14. FRAMEWORK COMPONENT CUSTOMIZATION
+     --------------------------------------------------------- */
+
+  .ember-btn {
+    font-weight: 800;
+    border-radius: 999px;
+  }
+
+  .ember-btn--secondary {
+    --btn-bg: var(--workshop-paper);
+    --btn-fg: var(--workshop-green);
+    --btn-border: var(--workshop-line);
+  }
+
+  .ember-card {
+    --card-border: var(--workshop-line);
+    --card-shadow: var(--shadow-card);
+
+    border-radius: 1.25rem;
+  }
+
+  .ember-card--elevated {
+    --card-shadow: var(--shadow-hover);
+  }
+
+  .ember-alert {
+    border-radius: 0.9rem;
+  }
+
+  .ember-badge {
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+
+  /* ---------------------------------------------------------
+     15. FOOTER
+     --------------------------------------------------------- */
+
+  .site-footer {
+    margin-top: 4rem;
+    padding: 3rem clamp(1.25rem, 5vw, 4rem);
+
+    color: #e7eee8;
+    background: var(--workshop-green-dark);
+
+    text-align: center;
+  }
+
+  .site-footer a {
+    color: #ffd2a6;
+  }
+
+  .site-footer a:hover {
+    color: #fffdf8;
+  }
+
+
+  /* ---------------------------------------------------------
+     16. RESPONSIVE DESIGN
+     --------------------------------------------------------- */
+
+  /* Tablets and larger screens */
+
+  @media (min-width: 760px) {
+
+    #events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #events > h2 {
+      grid-column: 1 / -1;
+    }
+
+    #events > article {
+      height: 100%;
+    }
+
+  }
+
+
+  /* Phones and smaller screens */
+
+  @media (max-width: 759px) {
+
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      padding-block: 1rem;
+    }
+
+    .site-header nav ul {
+      justify-content: flex-start;
+      gap: 0.5rem 1rem;
+    }
+
+    main {
+      width: min(100% - 1.5rem, 76rem);
+    }
+
+    .hero {
+      min-height: auto;
+      margin-top: 0.75rem;
+      padding: 3rem 1.5rem;
+
+      border-radius: 1.2rem;
+    }
+
+    .hero::after {
+      right: -2rem;
+      bottom: -2rem;
+
+      width: 7rem;
+      height: 7rem;
+    }
+
+    .hero .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #how-it-works ol {
+      grid-template-columns: 1fr;
+    }
+
+    #what-we-fix {
+      overflow-x: auto;
+    }
+
+    #what-we-fix table {
+      min-width: 0;
+    }
+
+    #volunteer {
+      border-radius: 1rem;
+    }
+
+  }
+
+
+  /* Small phones */
+
+  @media (max-width: 420px) {
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 15vw, 4rem);
+    }
+
+    .hero .hero-actions a {
+      width: 100%;
+    }
+
+    #what-we-fix th,
+    #what-we-fix td {
+      padding: 0.7rem 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .mb-form {
+      flex-direction: column;
+    }
+
+    .mb-input,
+    .mb-button {
+      width: 100%;
+    }
+
+  }
+
+
+  /* ---------------------------------------------------------
+     17. REDUCED MOTION ACCESSIBILITY
+     --------------------------------------------------------- */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+  }
+
+
+  /* =========================================================
+     MOBILE EXPERIENCE UPGRADE
+     ========================================================= */
+
+  @media (max-width: 759px) {
+
+    /* PAGE SPACING */
+    html {
+      scroll-padding-top: 1rem;
+    }
+
+    main {
+      width: min(100% - 1.25rem, 76rem);
+    }
+
+    main > section {
+      padding-block: 2.75rem;
+    }
+
+    /* MOBILE NAVIGATION */
+    body > header {
+      position: relative;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.1rem;
+    }
+
+    body > header > p {
+      margin: 0;
+    }
+
+    body > header > p > a {
+      font-size: 1.25rem;
+    }
+
+    body > header nav {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    body > header nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    body > header nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0.45rem 0.8rem;
+      background: var(--workshop-green-soft);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* HERO SECTION */
+    main > section:first-of-type {
+      min-height: auto;
+      margin-top: 0.65rem;
+      padding: 2.75rem 1.35rem;
+      border-radius: 1.15rem;
+    }
+
+    main > section:first-of-type h1 {
+      max-width: 10ch;
+      font-size: clamp(2.8rem, 13vw, 4.2rem);
+      line-height: 1;
+    }
+
+    main > section:first-of-type p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* FULL-WIDTH HERO BUTTONS */
+    main > section:first-of-type a {
+      display: flex;
+      width: 100%;
+      min-height: 3.25rem;
+      margin: 0.65rem 0;
+      text-align: center;
+    }
+
+    /* LOCATION ALERT */
+    main > p:has(strong) {
+      padding: 1rem;
+      font-size: 0.92rem;
+    }
+
+    /* SECTION HEADINGS */
+    main > section > h2 {
+      font-size: clamp(2rem, 9vw, 2.65rem);
+    }
+
+    /* EVENT CARDS */
+    #events {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-top: 3rem;
+    }
+
+    #events > article {
+      width: 100%;
+      border-radius: 1rem;
+    }
+
+    #events > article img {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    #events > article h3 {
+      margin: 1.1rem 1.1rem 0.4rem;
+      font-size: 1.4rem;
+    }
+
+    #events > article p {
+      margin-inline: 1.1rem;
+      font-size: 0.94rem;
+    }
+
+    #events > article a,
+    #events > article button {
+      min-height: 2.9rem;
+      margin: 0.8rem 1.1rem 1.1rem;
+    }
+
+    /* HOW IT WORKS */
+    main > section:has(> ol) {
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+
+    main > section:has(> ol) ol {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    main > section:has(> ol) li {
+      padding: 1rem;
+      background: var(--workshop-paper);
+      border: 1px solid var(--workshop-line);
+      border-radius: 0.85rem;
+    }
+
+    main > section:has(> ol) figure {
+      margin-top: 1.25rem;
+    }
+
+    /* REPAIR TABLE */
+    main > section:has(> table) {
+      max-width: 100%;
+    }
+
+    main > section:has(> table) table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 0.8rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    main > section:has(> table) th,
+    main > section:has(> table) td {
+      min-width: 6rem;
+      padding: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    /* TESTIMONIAL */
+    blockquote {
+      margin-block: 1.5rem;
+      padding: 1.5rem;
+      border-left-width: 5px;
+    }
+
+    blockquote p {
+      font-size: 1.35rem;
+    }
+
+    /* FAQ */
+    #faq details {
+      padding: 1rem;
+    }
+
+    #faq summary {
+      line-height: 1.5;
+    }
+
+    /* VOLUNTEER FORM */
+    #volunteer {
+      margin-block: 2rem;
+      padding: 1.4rem;
+      border-radius: 1rem;
+    }
+
+    #volunteer fieldset {
+      min-width: 0;
+      padding: 1rem;
+    }
+
+    #volunteer input:not([type="checkbox"]):not([type="radio"]),
+    #volunteer select,
+    #volunteer textarea {
+      width: 100%;
+      max-width: 100%;
+      min-height: 3rem;
+      font-size: 1rem;
+    }
+
+    #volunteer form > button {
+      width: 100%;
+      min-height: 3.2rem;
+    }
+
+    /* NEWSLETTER */
+    .mb-widget {
+      margin: 2rem 0;
+      padding: 1.25rem;
+      border-radius: 1rem;
+    }
+
+    .mb-title {
+      font-size: 1.55rem;
+    }
+
+    .mb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mb-input,
+    .mb-button {
+      width: 100%;
+      min-width: 0;
+      min-height: 3.2rem;
+    }
+
+    /* FOOTER */
+    body > footer {
+      margin-top: 2rem;
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  /* EXTRA SMALL PHONES */
+  @media (max-width: 380px) {
+
+    main {
+      width: calc(100% - 1rem);
+    }
+
+    main > section:first-of-type {
+      padding: 2.25rem 1.1rem;
+    }
+
+    main > section:first-of-type h1 {
+      font-size: 2.65rem;
+    }
+
+    body > header nav ul {
+      gap: 0.35rem;
+    }
+
+    body > header nav a {
+      padding-inline: 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    #volunteer {
+      padding: 1.1rem;
+    }
+
+    .mb-widget {
+      padding: 1rem;
+    }
+  }
+
+  /* REDUCE ANIMATION ON TOUCH DEVICES */
+  @media (hover: none) {
+    #events > article:hover {
+      transform: none;
+      box-shadow: var(--shadow-card);
+    }
+
+    main > section:first-of-type a:hover {
+      transform: none;
+    }
+  }
+
+}
